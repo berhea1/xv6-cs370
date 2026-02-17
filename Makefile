@@ -130,6 +130,8 @@ UPROGS=\
 	$U/_echo\
 	$U/_forktest\
 	$U/_grep\
+	$U/_hello\
+	$U/_info\
 	$U/_init\
 	$U/_kill\
 	$U/_ln\
@@ -142,7 +144,6 @@ UPROGS=\
 	$U/_grind\
 	$U/_wc\
 	$U/_zombie\
-	$U/_hello\
 	$U/_logstress\
 	$U/_forphan\
 	$U/_dorphan\

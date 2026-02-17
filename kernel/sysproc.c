@@ -107,3 +107,11 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// Proj2: System Call Entry that invokes kernel
+//  Helper Function (countprocs)
+uint64
+sys_nprocs(void)
+{
+  return countprocs();
+}
