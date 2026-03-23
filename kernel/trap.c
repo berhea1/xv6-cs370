@@ -81,8 +81,39 @@ usertrap(void)
     kexit(-1);
 
   // give up the CPU if this is a timer interrupt.
-  if(which_dev == 2)
-    yield();
+  if(which_dev == 2){
+
+    if(p != 0){
+     int callyield = 0; // Initialize yield boolean
+     acquire(&p->lock);
+
+     p->slice_ticks++;
+
+      if(p->priority == 1){ // High priority check
+         p->ticks_high++;
+
+        if(p->slice_ticks >= 2){ // High priority demotion
+           p->priority = 0;
+           p->slice_ticks = 0;
+           callyield = 1;
+        }
+
+      } else{ // Else, Low priority check
+         p->ticks_low++;
+
+         if(p->slice_ticks >= 5){ // 
+            p->slice_ticks = 0;
+	    callyield = 1;
+          }
+        }
+     release(&p->lock);
+     
+     if(callyield){
+       yield(); // Force scheduler call
+     }
+
+    }
+   }
 
   prepare_return();
 

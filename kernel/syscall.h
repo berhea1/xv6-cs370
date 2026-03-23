@@ -21,3 +21,5 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_nprocs 22
+#define SYS_tickshi 23
+#define SYS_tickslo 24

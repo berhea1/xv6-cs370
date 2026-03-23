@@ -137,6 +137,10 @@ int             fetchstr(uint64, char*, int);
 int             fetchaddr(uint64, uint64*);
 void            syscall();
 
+// sysproc.c
+uint64	        sys_tickshi(void);
+uint64	        sys_tickslo(void);
+
 // trap.c
 extern uint     ticks;
 void            trapinit(void);

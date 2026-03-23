@@ -91,6 +91,10 @@ struct proc {
   int killed;                  // If non-zero, have been killed
   int xstate;                  // Exit status to be returned to parent's wait
   int pid;                     // Process ID
+  int priority;		       // High or Low
+  int ticks_high;              // Lifetime ticks in high queue
+  int ticks_low;               // Lifetime ticks in low queue
+  int slice_ticks;             // Total ticks in current quantum
 
   // wait_lock must be held when using this:
   struct proc *parent;         // Parent process

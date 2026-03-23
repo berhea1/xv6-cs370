@@ -25,6 +25,8 @@ char* sys_sbrk(int,int);
 int pause(int);
 int uptime(void);
 int nprocs(void);
+int tickshi(void);
+int tickslo(void);
 
 // ulib.c
 int stat(const char*, struct stat*);

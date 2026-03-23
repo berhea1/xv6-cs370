@@ -43,3 +43,6 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("nprocs");
+entry("tickshi");
+entry("tickslo");
+

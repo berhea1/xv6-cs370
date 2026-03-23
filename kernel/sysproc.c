@@ -8,6 +8,26 @@
 #include "vm.h"
 
 uint64
+sys_tickshi(void)
+{
+  struct proc *p = myproc();
+  acquire(&p->lock);
+  int t = p->ticks_high;
+  release(&p->lock);
+  return t;
+}
+
+uint64
+sys_tickslo(void)
+{
+  struct proc *p = myproc();
+  acquire(&p->lock);
+  int t = p->ticks_low;
+  release(&p->lock);
+  return t;
+}
+
+uint64
 sys_exit(void)
 {
   int n;
