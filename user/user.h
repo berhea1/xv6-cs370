@@ -27,6 +27,7 @@ int uptime(void);
 int nprocs(void);
 int tickshi(void);
 int tickslo(void);
+void* spage(void);
 
 // ulib.c
 int stat(const char*, struct stat*);

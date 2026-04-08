@@ -23,3 +23,4 @@
 #define SYS_nprocs 22
 #define SYS_tickshi 23
 #define SYS_tickslo 24
+#define SYS_spage  25

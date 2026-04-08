@@ -6,6 +6,9 @@
 #include "proc.h"
 #include "defs.h"
 
+#define SHARED_VA (TRAPFRAME - PGSIZE)
+extern char *shared_page;
+
 struct cpu cpus[NCPU];
 
 struct proc proc[NPROC];
@@ -207,6 +210,14 @@ proc_pagetable(struct proc *p)
     return 0;
   }
 
+// Map shared_page into user space
+  if(mappages(pagetable, SHARED_VA, PGSIZE,
+	     (uint64)shared_page,
+	     PTE_R | PTE_W | PTE_U) < 0){
+    uvmunmap(pagetable, 0, p->sz/PGSIZE, 1);
+    return 0;
+  }
+
   return pagetable;
 }
 
@@ -217,6 +228,7 @@ proc_freepagetable(pagetable_t pagetable, uint64 sz)
 {
   uvmunmap(pagetable, TRAMPOLINE, 1, 0);
   uvmunmap(pagetable, TRAPFRAME, 1, 0);
+  uvmunmap(pagetable, SHARED_VA, 1, 0);
   uvmfree(pagetable, sz);
 }
 

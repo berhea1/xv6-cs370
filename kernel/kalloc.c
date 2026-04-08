@@ -9,6 +9,7 @@
 #include "riscv.h"
 #include "defs.h"
 
+char *shared_page = 0;
 void freerange(void *pa_start, void *pa_end);
 
 extern char end[]; // first address after kernel.
@@ -28,6 +29,12 @@ kinit()
 {
   initlock(&kmem.lock, "kmem");
   freerange(end, (void*)PHYSTOP);
+  shared_page = kalloc();
+
+  if(shared_page == 0)
+    panic("shared_page alloc failed");
+
+  memset(shared_page, 0, PGSIZE);
 }
 
 void

@@ -45,4 +45,4 @@ entry("uptime");
 entry("nprocs");
 entry("tickshi");
 entry("tickslo");
-
+entry("spage");

@@ -7,6 +7,14 @@
 #include "proc.h"
 #include "vm.h"
 
+#define SHARED_VA (TRAPFRAME - PGSIZE)
+
+uint64
+sys_spage(void)
+{
+  return SHARED_VA;
+}
+
 uint64
 sys_tickshi(void)
 {

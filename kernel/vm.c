@@ -11,6 +11,9 @@
 /*
  * the kernel's page table.
  */
+#define SHARED_VA (TRAPFRAME - PGSIZE)
+extern char *shared_page;
+
 pagetable_t kernel_pagetable;
 
 extern char etext[];  // kernel.ld sets this to end of kernel code.
